@@ -40,10 +40,36 @@
 
     <section id="result" hidden>
       <div class="result-head">
-        <h2>Rewritten</h2>
-        <button id="copy" type="button" class="secondary">Copy</button>
+        <h2><label for="output">Rewritten</label></h2>
+        <div class="actions">
+          <button id="undo" type="button" class="secondary" disabled title="Go back to the previous version">Undo</button>
+          <button id="copy" type="button" class="secondary">Copy</button>
+        </div>
       </div>
-      <div id="output" class="output"></div>
+
+      <div class="editor">
+        <textarea id="output" rows="8" maxlength="4000" spellcheck="true"></textarea>
+        <div class="editor-status">
+          <span id="edited" hidden>Edited by you</span>
+          <span><span id="output-count">0</span> / 4000</span>
+        </div>
+      </div>
+
+      <form id="refine-form" class="refine">
+        <label for="instruction">Want something changed?</label>
+        <p class="hint">Pick one or more, add your own note if you like, then press Apply.</p>
+        <div class="chips">
+          <button type="button" class="chip" data-change="shorter" aria-pressed="false">Shorter</button>
+          <button type="button" class="chip" data-change="formal" aria-pressed="false">More formal</button>
+          <button type="button" class="chip" data-change="warmer" aria-pressed="false">Warmer</button>
+          <button type="button" class="chip" data-change="greeting" aria-pressed="false">Add greeting</button>
+        </div>
+        <div class="refine-row">
+          <input id="instruction" type="text" maxlength="300"
+            placeholder="e.g. thanks for dinner last time">
+          <button id="refine" type="submit">Apply</button>
+        </div>
+      </form>
     </section>
   </main>
   <script src="app.js"></script>

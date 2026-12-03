@@ -4,6 +4,13 @@ Paste a rough message, pick a tone, and get a version you'd actually send.
 
 ToneShift is a small concept project that uses the [Claude API](https://docs.claude.com) for an everyday task: rewriting emails and chat messages to sound polite, firm, friendly, professional or concise. It keeps your facts and names, fixes spelling, and replies in the same language you wrote in.
 
+## Features
+
+- **Five tones:** polite, firm, friendly, professional and concise, with optional context about who the message is for.
+- **Edit the result:** the rewritten message opens in a simple text editor, so you can fix a word or add a detail yourself.
+- **Ask for changes:** pick one or more quick changes (shorter, more formal, warmer, add greeting) and/or write your own note, then press Apply. The note can be an instruction ("mention the meeting moved to 14:00") or something to add ("thanks for dinner last time"). Claude applies it all at once to the current text, including your own edits.
+- **Undo:** step back through earlier versions if an AI change wasn't what you wanted.
+
 > **Concept project.** This isn't a hosted product. To try it, run it locally with your own API key.
 
 ## Example
@@ -18,12 +25,12 @@ ToneShift is a small concept project that uses the [Claude API](https://docs.cla
 
 ```
 Browser (public/)  ──POST /api/rewrite──▶  Express server (src/)  ──▶  Claude API
-   no API key                                 holds the API key
+   no API key      ──POST /api/refine───▶     holds the API key
 ```
 
 - **`public/`** is a plain HTML/CSS/JS page. It only talks to the local server.
 - **`src/server.ts`** validates input, rate-limits requests and calls Claude.
-- **`src/rewrite.ts`** holds the prompt and the API call.
+- **`src/rewrite.ts`** holds the prompts and the API call: one for the first rewrite, one for follow-up changes.
 
 ## Keeping the API key private
 
