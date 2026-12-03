@@ -46,7 +46,7 @@ If a key ever does get committed, revoke it straight away in the [Anthropic Cons
 Requires Node.js 20.12 or newer.
 
 ```bash
-git clone https://github.com/<your-username>/toneshift.git
+git clone https://github.com/andershgras/toneshift.git
 cd toneshift
 npm install
 npm run dev
