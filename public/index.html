@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToneShift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ToneShift</h1>
+      <p class="tagline">Paste a rough message, pick a tone, get a version you'd actually send.</p>
+    </header>
+
+    <form id="form">
+      <label for="draft">Your message</label>
+      <textarea id="draft" rows="8" maxlength="4000" required
+        placeholder="hey, the report still isnt done and its been 2 weeks. i need it by friday or we have a problem"></textarea>
+      <div class="counter"><span id="count">0</span> / 4000</div>
+
+      <fieldset>
+        <legend>Tone</legend>
+        <div class="tones">
+          <label><input type="radio" name="tone" value="polite" checked> Polite</label>
+          <label><input type="radio" name="tone" value="firm"> Firm</label>
+          <label><input type="radio" name="tone" value="friendly"> Friendly</label>
+          <label><input type="radio" name="tone" value="professional"> Professional</label>
+          <label><input type="radio" name="tone" value="concise"> Concise</label>
+        </div>
+      </fieldset>
+
+      <label for="context">Who's it for? <span class="optional">(optional)</span></label>
+      <input id="context" type="text" maxlength="300" placeholder="e.g. my manager, a landlord, a group chat">
+
+      <button id="submit" type="submit">Rewrite</button>
+    </form>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="result" hidden>
+      <div class="result-head">
+        <h2>Rewritten</h2>
+        <button id="copy" type="button" class="secondary">Copy</button>
+      </div>
+      <div id="output" class="output"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
