@@ -104,10 +104,48 @@ button.secondary {
 
 #result { margin-top: 32px; }
 .result-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.output {
-  white-space: pre-wrap;
+.result-head h2 label { font-weight: inherit; }
+.actions { display: flex; gap: 8px; }
+button.secondary:disabled { cursor: default; opacity: 0.4; }
+
+/* Editable output */
+.editor textarea {
+  min-height: 140px;
   padding: 16px;
+  resize: vertical;
+  /* JS unfolds the editor to fit the text; scrolling is a fallback so text is never cut off. */
+  overflow-y: auto;
+}
+.editor textarea:read-only { opacity: 0.6; }
+.editor-status {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+#edited { color: var(--accent); margin-right: auto; }
+
+/* Refine with a follow-up instruction */
+.refine { margin-top: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  margin: 0;
+  padding: 6px 14px;
+  font-weight: 500;
+  color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 999px;
 }
+.chip:hover:not(:disabled) { border-color: var(--accent); }
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.hint { margin: 0 0 4px; font-size: 0.85rem; color: var(--muted); }
+.refine-row { display: flex; gap: 8px; }
+.refine-row input { flex: 1; min-width: 0; }
+.refine-row button { margin: 0; }
